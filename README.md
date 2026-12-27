@@ -2,14 +2,15 @@
 
 ### Perfil Padrão (`perfil_padrao.json`)
 
-#lambda_rate: taxa média de chegada por horas (no motor convertemos para minutos com lamda_rate/60)
-#num_maquinas: número de servidores/máquinas 
-#service_distribution: distribuição do tempo de serviço ("normal", "exponencial" ou "uniform")
-#mean_service_time: tempo médio de serviço
-#service_std_dev: desvio padrão (usado quando a distribuição é "normal")
-#simulation_time: duração da simulação em minutos (480= turno de 8horas)
-#drain_queue: se True, no fim do tempo continua a escoar quem já entrou na fila; se False, corta no limite do tempo.
+Como o formato JSON não aceita comentários, estes campos ficam documentados aqui:
 
+- **`lambda_rate`:** taxa média de chegada por hora (no motor é convertida para minutos com `lambda_rate / 60`).
+- **`num_maquinas`:** número de servidores ou máquinas a trabalhar em paralelo.
+- **`service_distribution`:** distribuição do tempo de serviço (`"normal"`, `"exponential"` ou `"uniform"`).
+- **`mean_service_time`:** tempo médio de serviço (em minutos).
+- **`service_std_dev`:** desvio padrão (usado quando a distribuição é `"normal"`).
+- **`simulation_time`:** duração da simulação em minutos (`480` = turno de 8 horas).
+- **`drain_queue`:** se `true`, no fim do tempo continua a escoar quem já entrou na fila; se `false`, corta no limite do tempo.
 
 ### Motor de simulação (`motor_simulacao.py`)
 
