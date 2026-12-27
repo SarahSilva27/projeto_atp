@@ -23,3 +23,12 @@ O que faz, em termos simples:
 - **Escolhe a máquina mais rápida:** usa um *min-heap* para saber em cada momento qual é a máquina que fica livre mais cedo.
 - **Controla a fila e o fim do turno:** cada amostra tem um ID próprio, entra na fila se todas as máquinas estiverem ocupadas e, se `drain_queue` estiver ativo, continua a ser atendida após o fecho do horário.
 - **Calcula os indicadores finais:** devolve o histórico de cada amostra, a evolução da fila ao longo do tempo e os KPIs principais (`volume`, espera média na fila `Wq`, tempo total `W`, fila média ponderada pelo tempo `Lq` e ocupação `rho`).
+
+### Ponto de entrada (`main.py`)
+
+Este ficheiro é a porta de arranque do projeto: liga a configuração e o motor de simulação sem misturar regras de cálculo nem desenho lá dentro.
+
+O que faz, em termos simples:
+- **Lê opções da linha de comandos:** aceita `--perfil` (JSON a usar), `--seed` (semente de reprodutibilidade) e `--cli` (execução apenas no terminal).
+- **Valida o ficheiro de configuração:** confirma que o JSON existe e que a sintaxe é válida antes de avançar.
+- **Executa o modo pedido:** em `--cli`, corre a simulação e imprime os KPIs (`volume`, `Wq`, `W`, `Lq` e `rho`); sem essa opção, serve de base para ligar a janela da interface gráfica (`interface_gui.py`).
