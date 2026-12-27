@@ -1,1 +1,24 @@
 # projeto_atp
+
+### Perfil Padrão (`perfil_padrao.json`)
+
+#lambda_rate: taxa média de chegada por horas (no motor convertemos para minutos com lamda_rate/60)
+#num_maquinas: número de servidores/máquinas 
+#service_distribution: distribuição do tempo de serviço ("normal", "exponencial" ou "uniform")
+#mean_service_time: tempo médio de serviço
+#service_std_dev: desvio padrão (usado quando a distribuição é "normal")
+#simulation_time: duração da simulação em minutos (480= turno de 8horas)
+#drain_queue: se True, no fim do tempo continua a escoar quem já entrou na fila; se False, corta no limite do tempo.
+
+
+### Motor de simulação (`motor_simulacao.py`)
+
+Este ficheiro é o «cérebro» do projeto: imita o funcionamento de uma fila com várias máquinas a trabalhar em paralelo ao longo do tempo.
+
+O que faz, em termos simples:
+- **Lê a configuração:** usa os parâmetros do `perfil_padrao.json` (ritmo de chegadas, número de máquinas, distribuição de atendimento, duração do turno e se deve esvaziar a fila no fim).
+- **Mantém tudo reprodutível:** usa um gerador aleatório com `seed` para sortear chegadas e tempos de serviço sempre da mesma forma quando queremos comparar testes.
+- **Gera tempos de atendimento:** suporta distribuições exponencial, uniforme e normal (evitando tempos negativos ou nulos).
+- **Escolhe a máquina mais rápida:** usa um *min-heap* para saber em cada momento qual é a máquina que fica livre mais cedo.
+- **Controla a fila e o fim do turno:** cada amostra tem um ID próprio, entra na fila se todas as máquinas estiverem ocupadas e, se `drain_queue` estiver ativo, continua a ser atendida após o fecho do horário.
+- **Calcula os indicadores finais:** devolve o histórico de cada amostra, a evolução da fila ao longo do tempo e os KPIs principais (`volume`, espera média na fila `Wq`, tempo total `W`, fila média ponderada pelo tempo `Lq` e ocupação `rho`).
